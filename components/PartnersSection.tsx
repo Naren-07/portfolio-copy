@@ -116,7 +116,7 @@ export default function PartnersSection() {
               key={partner.id}
               onMouseEnter={() => setHoveredId(partner.id)}
               onMouseLeave={() => setHoveredId(null)}
-              className="group relative rounded-2xl p-7 bg-[#140F0A]/90 border border-[rgba(212,175,106,0.2)] hover:border-[#D4AF6A] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_12px_35px_rgba(212,175,106,0.2)] flex flex-col justify-between"
+              className="group relative rounded-2xl p-7 bg-[#FDF9F2]/90 border border-[#B88E44]/30 hover:border-[#E5927F]/70 transition-all duration-300 hover:-translate-y-2 shadow-md hover:shadow-[0_15px_40px_rgba(184,142,68,0.18)] flex flex-col justify-between"
             >
               <div>
                 {/* Logo Badge & Category */}
@@ -124,33 +124,33 @@ export default function PartnersSection() {
                   <div className="shrink-0 transition-transform duration-300 group-hover:scale-110">
                     {partner.badge}
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#9E8D7F] group-hover:text-[#D4AF6A] transition-colors">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#73604E] group-hover:text-[#8C6319] transition-colors font-medium">
                     {partner.category}
                   </span>
                 </div>
 
                 {/* Partner Name */}
-                <h3 className="font-display text-2xl text-[#FBF6EE] font-medium group-hover:text-[#F8E3B6] transition-colors mb-2">
+                <h3 className="font-display text-2xl text-[#110E0B] font-medium group-hover:text-[#8C6319] transition-colors mb-2">
                   {partner.name}
                 </h3>
 
                 {/* Blurb */}
-                <p className="text-xs text-[#D9CBBF] leading-relaxed font-sans mb-6">
+                <p className="text-xs text-[#3C3024] leading-relaxed font-sans mb-6">
                   {partner.blurb}
                 </p>
               </div>
 
               {/* Bottom active production status bar */}
-              <div className="pt-4 border-t border-[rgba(212,175,106,0.12)] flex items-center justify-between">
+              <div className="pt-4 border-t border-[#B88E44]/20 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#D4AF6A]">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#8C6319] font-medium">
                     Active Production
                   </span>
                 </div>
                 <Link
                   href={`/contact?platform=${encodeURIComponent(partner.name)}`}
-                  className="inline-flex items-center gap-1 text-xs text-[#D4AF6A] group-hover:text-[#F8E3B6] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs text-[#8C6319] group-hover:text-[#C97360] font-medium transition-colors"
                 >
                   <span>Connect</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

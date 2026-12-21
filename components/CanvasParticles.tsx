@@ -34,7 +34,7 @@ export default function CanvasParticles() {
     window.addEventListener("resize", handleResize);
 
     const particleCount = 45;
-    const colors = ["#D9967F", "#EBC2B0", "#D4AF6A", "#B76E79"];
+    const colors = ["#C99738", "#B88E44", "#DE8F7C", "#A64B5B", "#8C6319"];
     const particles: Particle[] = [];
 
     for (let i = 0; i < particleCount; i++) {

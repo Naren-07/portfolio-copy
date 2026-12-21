@@ -59,7 +59,7 @@ export default function StudioLightbox({
     >
       <button
         onClick={onClose}
-        className="absolute top-6 right-6 z-20 w-11 h-11 rounded-full bg-black/60 hover:bg-[#D9967F] text-[#FBF3EE] hover:text-[#0B0809] flex items-center justify-center transition-all border border-[rgba(232,180,160,0.3)]"
+        className="absolute top-6 right-6 z-20 w-11 h-11 rounded-full bg-[#0C0A08]/80 hover:bg-gradient-to-r hover:from-[#F5C7B8] hover:to-[#E5927F] text-[#F7EEDF] hover:text-[#0C0A08] flex items-center justify-center transition-all border border-[#B88E44]/40 shadow-lg"
         aria-label="Close Lightbox"
       >
         <X className="w-5 h-5" />
@@ -71,7 +71,7 @@ export default function StudioLightbox({
           e.stopPropagation();
           onSelectIndex((currentIndex - 1 + items.length) % items.length);
         }}
-        className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/60 hover:bg-[#D9967F] text-[#FBF3EE] hover:text-[#0B0809] flex items-center justify-center transition-all border border-[rgba(232,180,160,0.3)] hidden sm:flex"
+        className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0C0A08]/80 hover:bg-gradient-to-r hover:from-[#F5C7B8] hover:to-[#E5927F] text-[#F7EEDF] hover:text-[#0C0A08] flex items-center justify-center transition-all border border-[#B88E44]/40 hidden sm:flex shadow-lg"
         aria-label="Previous Facility"
       >
         <ChevronLeft className="w-6 h-6" />
@@ -83,14 +83,14 @@ export default function StudioLightbox({
           e.stopPropagation();
           onSelectIndex((currentIndex + 1) % items.length);
         }}
-        className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/60 hover:bg-[#D9967F] text-[#FBF3EE] hover:text-[#0B0809] flex items-center justify-center transition-all border border-[rgba(232,180,160,0.3)] hidden sm:flex"
+        className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0C0A08]/80 hover:bg-gradient-to-r hover:from-[#F5C7B8] hover:to-[#E5927F] text-[#F7EEDF] hover:text-[#0C0A08] flex items-center justify-center transition-all border border-[#B88E44]/40 hidden sm:flex shadow-lg"
         aria-label="Next Facility"
       >
         <ChevronRight className="w-6 h-6" />
       </button>
 
       <div
-        className="relative max-w-4xl w-full bg-[#140E10] rounded-2xl overflow-hidden border border-[rgba(217,150,127,0.3)] shadow-2xl"
+        className="relative max-w-4xl w-full bg-[#0C0A08] rounded-2xl overflow-hidden border border-[#B88E44]/40 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative aspect-video w-full">
@@ -102,16 +102,16 @@ export default function StudioLightbox({
             priority
           />
         </div>
-        <div className="p-6 bg-[#1D1417]/95 border-t border-[rgba(232,180,160,0.15)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="p-6 bg-[#140F0B] border-t border-[#B88E44]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#D9967F]">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#E5927F] font-medium">
               {current.role}
             </span>
-            <h3 className="font-display text-2xl text-[#FBF3EE] font-medium">
+            <h3 className="font-display text-2xl text-[#FBF6EE] font-medium">
               {current.title}
             </h3>
           </div>
-          <span className="font-mono text-xs text-[#8C7A74]">
+          <span className="font-mono text-xs text-[#D4AF6A]">
             {currentIndex + 1} / {items.length}
           </span>
         </div>

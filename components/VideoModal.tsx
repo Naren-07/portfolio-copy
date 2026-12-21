@@ -36,12 +36,12 @@ export default function VideoModal({ isOpen, onClose, videoUrl, title }: VideoMo
       aria-label={`Playing video: ${title}`}
     >
       <div
-        className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden border border-[rgba(217,150,127,0.3)] shadow-2xl"
+        className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden border border-[#B88E44]/40 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-[#D9967F] text-[#FBF3EE] hover:text-[#0B0809] flex items-center justify-center transition-all duration-200 border border-[rgba(232,180,160,0.3)]"
+          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#0C0A08]/80 hover:bg-gradient-to-r hover:from-[#F5C7B8] hover:to-[#E5927F] text-[#F7EEDF] hover:text-[#0C0A08] flex items-center justify-center transition-all duration-200 border border-[#B88E44]/40 shadow-lg"
           aria-label="Close video player"
         >
           <X className="w-5 h-5" />

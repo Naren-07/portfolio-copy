@@ -19,10 +19,10 @@ export default function LanguageMap({ languages }: LanguageMapProps) {
 
   return (
     <div className="flex flex-col gap-10">
-      {/* Interactive Map Canvas Container */}
-      <div className="relative w-full aspect-[21/9] min-h-[300px] sm:min-h-[420px] rounded-3xl overflow-hidden bg-[#140E10] border border-[rgba(232,180,160,0.2)] shadow-2xl flex items-center justify-center p-6">
+      {/* Interactive Map Canvas Container (20% Obsidian Contrast Spotlight) */}
+      <div className="relative w-full aspect-[21/9] min-h-[300px] sm:min-h-[420px] rounded-3xl overflow-hidden bg-[#0C0A08] border border-[#B88E44]/40 shadow-2xl flex items-center justify-center p-6">
         {/* Subtle grid background */}
-        <div className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#e8b4a0_1px,transparent_1px),linear-gradient(to_bottom,#e8b4a0_1px,transparent_1px)] bg-[size:3.5rem_3.5rem]" />
+        <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,rgba(212,175,106,0.3)_1px,transparent_1px),linear-gradient(to_bottom,rgba(212,175,106,0.3)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem]" />
 
         {/* Global Connection SVG */}
         <svg
@@ -32,7 +32,7 @@ export default function LanguageMap({ languages }: LanguageMapProps) {
           xmlns="http://www.w3.org/2000/svg"
         >
           {/* Subtle World Map Silhouette Points */}
-          <g opacity="0.35" fill="#D9967F">
+          <g opacity="0.45" fill="#D4AF6A">
             {/* North America */}
             <circle cx="220" cy="140" r="14" />
             <circle cx="250" cy="160" r="10" />
@@ -59,10 +59,10 @@ export default function LanguageMap({ languages }: LanguageMapProps) {
 
           {/* India Hub (Core Pulsing Node) */}
           <g>
-            <circle cx="670" cy="225" r="28" fill="#D4AF6A" fillOpacity="0.15" className="animate-ping" />
-            <circle cx="670" cy="225" r="18" fill="#D4AF6A" fillOpacity="0.3" />
-            <circle cx="670" cy="225" r="8" fill="#D4AF6A" />
-            <text x="670" y="260" textAnchor="middle" fill="#FBF3EE" fontSize="11" fontFamily="sans-serif" letterSpacing="2" fontWeight="600">
+            <circle cx="670" cy="225" r="28" fill="#D4AF6A" fillOpacity="0.2" className="animate-ping" />
+            <circle cx="670" cy="225" r="18" fill="#D4AF6A" fillOpacity="0.35" />
+            <circle cx="670" cy="225" r="8" fill="#F5C7B8" />
+            <text x="670" y="260" textAnchor="middle" fill="#F7EEDF" fontSize="11" fontFamily="sans-serif" letterSpacing="2" fontWeight="600">
               INDIA HUB
             </text>
           </g>
@@ -73,74 +73,74 @@ export default function LanguageMap({ languages }: LanguageMapProps) {
             stroke="url(#arcGradientRose)"
             strokeWidth="1.5"
             strokeDasharray="6 4"
-            opacity="0.75"
+            opacity="0.85"
           />
           <path
             d="M 670 225 Q 570 120 510 130"
             stroke="url(#arcGradientGold)"
             strokeWidth="1.5"
             strokeDasharray="6 4"
-            opacity="0.8"
+            opacity="0.85"
           />
           <path
             d="M 670 225 Q 620 180 580 200"
             stroke="url(#arcGradientRose)"
             strokeWidth="1.5"
             strokeDasharray="6 4"
-            opacity="0.8"
+            opacity="0.85"
           />
           <path
             d="M 670 225 Q 720 220 760 250"
             stroke="url(#arcGradientGold)"
             strokeWidth="1.5"
             strokeDasharray="6 4"
-            opacity="0.8"
+            opacity="0.85"
           />
           <path
             d="M 670 225 Q 500 240 310 300"
             stroke="url(#arcGradientRose)"
             strokeWidth="1.5"
             strokeDasharray="6 4"
-            opacity="0.7"
+            opacity="0.85"
           />
 
           <defs>
             <linearGradient id="arcGradientRose" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#D9967F" stopOpacity="1" />
-              <stop offset="100%" stopColor="#F1CDBE" stopOpacity="0.4" />
+              <stop offset="0%" stopColor="#E5927F" stopOpacity="1" />
+              <stop offset="100%" stopColor="#F5C7B8" stopOpacity="0.4" />
             </linearGradient>
             <linearGradient id="arcGradientGold" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#D4AF6A" stopOpacity="1" />
-              <stop offset="100%" stopColor="#A9762F" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#8C6319" stopOpacity="0.3" />
             </linearGradient>
           </defs>
         </svg>
 
         {/* Selected Language Floating Card */}
         {selectedLanguage && (
-          <div className="absolute bottom-6 left-6 z-20 glass-card px-5 py-3.5 rounded-xl border border-[#D9967F]/40 shadow-glow animate-in fade-in duration-150">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[#D9967F] block">
+          <div className="absolute bottom-6 left-6 z-20 glass-card px-5 py-3.5 rounded-xl border border-[#B88E44]/40 bg-[#FFFDF9]/95 shadow-xl animate-in fade-in duration-150">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-[#8C6319] block">
               {selectedLanguage.group === "indian" ? "Indian Regional" : "International Territory"}
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-xl font-display font-semibold text-[#FBF3EE]">
+              <span className="text-xl font-display font-semibold text-[#110E0B]">
                 {selectedLanguage.name}
               </span>
-              <span className="text-base text-[#D9967F] font-serif">
+              <span className="text-base text-[#E5927F] font-serif">
                 ({selectedLanguage.native})
               </span>
             </div>
             {selectedLanguage.description && (
-              <p className="text-xs text-[#CDBBB3] mt-1 max-w-xs font-sans">
+              <p className="text-xs text-[#3C3024] mt-1 max-w-xs font-sans">
                 {selectedLanguage.description}
               </p>
             )}
           </div>
         )}
 
-        <div className="absolute top-6 right-6 z-20 flex items-center gap-2 bg-[#0B0809]/80 px-4 py-2 rounded-full border border-[rgba(232,180,160,0.2)]">
-          <Globe className="w-3.5 h-3.5 text-[#D9967F]" />
-          <span className="font-mono text-[11px] text-[#CDBBB3] tracking-wider uppercase">
+        <div className="absolute top-6 right-6 z-20 flex items-center gap-2 bg-[#0C0A08]/90 px-4 py-2 rounded-full border border-[#B88E44]/40 shadow-md">
+          <Globe className="w-3.5 h-3.5 text-[#E5927F]" />
+          <span className="font-mono text-[11px] text-[#F7EEDF] tracking-wider uppercase">
             20+ Simultaneous Dialects
           </span>
         </div>
@@ -152,8 +152,8 @@ export default function LanguageMap({ languages }: LanguageMapProps) {
           onClick={() => setActiveFilter("all")}
           className={`px-5 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all ${
             activeFilter === "all"
-              ? "bg-[#D9967F] text-[#0B0809] shadow-glow"
-              : "bg-[#140E10] text-[#CDBBB3] border border-[rgba(232,180,160,0.2)] hover:border-[#D9967F]"
+              ? "bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] text-[#0C0A08] shadow-[0_4px_16px_rgba(229,146,127,0.35)] font-semibold"
+              : "bg-[#EEDBBF] text-[#3C3024] border border-[#B88E44]/30 hover:border-[#8C6319]"
           }`}
         >
           All Languages ({languages.length})
@@ -162,8 +162,8 @@ export default function LanguageMap({ languages }: LanguageMapProps) {
           onClick={() => setActiveFilter("indian")}
           className={`px-5 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all ${
             activeFilter === "indian"
-              ? "bg-[#D9967F] text-[#0B0809] shadow-glow"
-              : "bg-[#140E10] text-[#CDBBB3] border border-[rgba(232,180,160,0.2)] hover:border-[#D9967F]"
+              ? "bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] text-[#0C0A08] shadow-[0_4px_16px_rgba(229,146,127,0.35)] font-semibold"
+              : "bg-[#EEDBBF] text-[#3C3024] border border-[#B88E44]/30 hover:border-[#8C6319]"
           }`}
         >
           Indian Dialects (9)
@@ -172,8 +172,8 @@ export default function LanguageMap({ languages }: LanguageMapProps) {
           onClick={() => setActiveFilter("international")}
           className={`px-5 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all ${
             activeFilter === "international"
-              ? "bg-[#D9967F] text-[#0B0809] shadow-glow"
-              : "bg-[#140E10] text-[#CDBBB3] border border-[rgba(232,180,160,0.2)] hover:border-[#D9967F]"
+              ? "bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] text-[#0C0A08] shadow-[0_4px_16px_rgba(229,146,127,0.35)] font-semibold"
+              : "bg-[#EEDBBF] text-[#3C3024] border border-[#B88E44]/30 hover:border-[#8C6319]"
           }`}
         >
           International (12)
@@ -190,19 +190,19 @@ export default function LanguageMap({ languages }: LanguageMapProps) {
               onClick={() => setSelectedLanguage(lang)}
               className={`p-4 rounded-xl text-left transition-all duration-200 border flex flex-col justify-between ${
                 isSelected
-                  ? "bg-[#1D1417] border-[#D9967F] shadow-glow scale-[1.02]"
-                  : "bg-[#140E10]/70 border-[rgba(232,180,160,0.15)] hover:border-[#D9967F]/50 hover:bg-[#1D1417]/50"
+                  ? "bg-[#0C0A08] border-[#E5927F] shadow-[0_8px_20px_rgba(229,146,127,0.25)] scale-[1.02]"
+                  : "bg-[#FFFDF9]/85 border-[#B88E44]/25 hover:border-[#E5927F]/60 hover:bg-[#FFFDF9] shadow-sm"
               }`}
             >
               <div className="flex items-center justify-between gap-1 mb-2">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#8C7A74]">
+                <span className={`font-mono text-[10px] uppercase tracking-wider ${isSelected ? "text-[#D4AF6A]" : "text-[#73604E]"}`}>
                   {lang.code.toUpperCase()}
                 </span>
-                <span className="font-serif text-sm text-[#D9967F]">
+                <span className={`font-serif text-sm ${isSelected ? "text-[#E5927F]" : "text-[#8C6319]"}`}>
                   {lang.native}
                 </span>
               </div>
-              <span className="font-display text-base font-semibold text-[#FBF3EE]">
+              <span className={`font-display text-base font-semibold ${isSelected ? "text-[#F7EEDF]" : "text-[#110E0B]"}`}>
                 {lang.name}
               </span>
             </button>

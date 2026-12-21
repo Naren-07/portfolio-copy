@@ -3,33 +3,39 @@
 @tailwind utilities;
 
 :root {
-  /* Rich Cinematic Golden-Obsidian Base */
-  --bg-0: #0C0A07;       /* Deep warm espresso obsidian */
-  --bg-1: #15110B;       /* Warm dark golden walnut */
-  --bg-2: #1E1710;       /* Burnished golden-brown surface */
-  --line: rgba(212, 175, 106, 0.22); /* Champagne gold border lines */
+  /* 80% Golden: Luminous Champagne & Royal Gold Canvas */
+  --bg-0: #F7EEDF;       /* Luminous warm imperial champagne gold canvas */
+  --bg-1: #EEDBBF;       /* Warm burnished champagne gold surface */
+  --bg-2: #E3CCA6;       /* Rich satin gold surface */
+  --line: rgba(184, 142, 68, 0.28); /* Polished warm gold line */
 
   /* Gold & Champagne Accent Family */
-  --gold-100: #FFF3DB;   /* Highlight text */
-  --gold-200: #F8E3B6;   /* Light champagne */
-  --gold-300: #F2D58E;   /* Bright gold */
+  --gold-100: #FFFDF8;   /* Pristine gold highlight */
+  --gold-200: #FAF0D8;   /* Light champagne */
+  --gold-300: #EED08E;   /* Bright radiant gold */
   --gold-400: #D4AF6A;   /* Brand emblem gold */
   --gold-500: #B88E44;   /* Classic rich gold */
-  --gold-600: #A9762F;   /* Deep burnished bronze-gold */
+  --gold-600: #8C6319;   /* Deep burnished bronze-gold */
+  --gold-700: #6B4A0E;   /* Deep bullion shadow */
 
-  /* Rose Gold Accents */
-  --rose-400: #E09F8C;
-  --rose-500: #D9967F;
+  /* 20% Black & Rose Gold: Rose Gold Family */
+  --rose-100: #FDF2EE;   /* Soft blush glow */
+  --rose-300: #F5C7B8;   /* Champagne rose */
+  --rose-400: #E5927F;   /* Bright rose gold */
+  --rose-500: #C97360;   /* Deep metallic rose gold */
+  --rose-600: #A64B5B;   /* Crimson rose gold */
 
-  /* Typography Colors */
-  --text-hi: #FBF6EE;    /* Crisp bright text */
-  --text-mid: #D9CBBF;   /* Clear readable secondary text */
-  --text-low: #9E8D7F;   /* Muted captions */
+  /* 20% Black & Rose Gold: Obsidian Black Typography & Anchors */
+  --text-hi: #110E0B;    /* Crisp razor-sharp obsidian black */
+  --text-mid: #3C3024;   /* Warm espresso bronze */
+  --text-low: #73604E;   /* Muted antique bronze */
 
-  /* Gradients */
-  --grad-gold: linear-gradient(135deg, #F8E3B6 0%, #D4AF6A 50%, #A9762F 100%);
-  --grad-rose-gold: linear-gradient(135deg, #F5D7C9 0%, #D9967F 45%, #D4AF6A 100%);
-  --glow-gold: 0 0 35px rgba(212, 175, 106, 0.32);
+  /* Metallic Gradients */
+  --grad-gold: linear-gradient(135deg, #8E651D 0%, #B88E44 50%, #6D4C11 100%);
+  --grad-gold-light: linear-gradient(135deg, #FFF6E0 0%, #F5E2BD 50%, #E8CCA0 100%);
+  --grad-rose-gold: linear-gradient(135deg, #B54E3C 0%, #A83E55 50%, #7D2838 100%);
+  --glow-gold: 0 0 35px rgba(184, 142, 68, 0.32);
+  --glow-rose: 0 0 35px rgba(222, 143, 124, 0.32);
 
   /* Header Layout Tokens for Equal Spacing */
   --nav-gap: 24px;
@@ -60,9 +66,9 @@ body {
   pointer-events: none;
   z-index: 0;
   background: 
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 106, 0.14), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(184, 142, 68, 0.08), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 20% 90%, rgba(217, 150, 127, 0.07), transparent 70%);
+    radial-gradient(ellipse 85% 50% at 50% -10%, rgba(255, 235, 185, 0.7), transparent 70%),
+    radial-gradient(ellipse 65% 45% at 85% 60%, rgba(230, 185, 120, 0.35), transparent 60%),
+    radial-gradient(ellipse 75% 55% at 15% 85%, rgba(240, 190, 175, 0.25), transparent 70%);
 }
 
 /* Custom Scrollbar in Warm Gold */
@@ -70,14 +76,14 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0C0A07;
+  background: #F7EEDF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2B2117;
+  background: #D4AF6A;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D4AF6A;
+  background: #B88E44;
 }
 
 /* Metallic Text Gradients */
@@ -102,24 +108,25 @@ body {
   height: 100vh;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.025;
+  opacity: 0.02;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 /* Glassmorphism Cards with Warm Golden Tint */
 .glass-card {
-  background: rgba(26, 20, 14, 0.72);
+  background: rgba(255, 250, 242, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(184, 142, 68, 0.08);
 }
 
 .glass-card-hover {
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .glass-card-hover:hover {
-  border-color: rgba(212, 175, 106, 0.5);
-  box-shadow: 0 10px 40px rgba(212, 175, 106, 0.15);
+  border-color: rgba(201, 115, 96, 0.55);
+  box-shadow: 0 15px 45px rgba(184, 142, 68, 0.18);
   transform: translateY(-3px);
 }
 

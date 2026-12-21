@@ -33,14 +33,14 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#0C0A07]/92 backdrop-blur-md border-b border-[rgba(212,175,106,0.2)] py-3 shadow-2xl"
+            ? "bg-[#F7EEDF]/94 backdrop-blur-md border-b border-[#B88E44]/25 py-3 shadow-[0_8px_30px_rgba(184,142,68,0.12)]"
             : "bg-transparent py-5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
           {/* Logo & Brand Emblem */}
           <Link href="/" className="flex items-center gap-3.5 group select-none">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#D4AF6A] group-hover:border-[#F8E3B6] transition-colors shadow-glow shrink-0">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#B88E44] group-hover:border-[#E5927F] transition-colors shadow-glow shrink-0">
               <Image
                 src="/assets/echobridge-emblem.jpg"
                 alt="EchoBridge Studio Emblem"
@@ -50,10 +50,10 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-display text-lg tracking-[0.2em] font-medium text-[#FBF6EE] group-hover:text-[#D4AF6A] transition-colors uppercase leading-tight">
+              <span className="font-display text-lg tracking-[0.2em] font-medium text-[#110E0B] group-hover:text-[#8C6319] transition-colors uppercase leading-tight">
                 EchoBridge
               </span>
-              <span className="text-[9px] tracking-[0.32em] font-mono text-[#D4AF6A] uppercase leading-tight">
+              <span className="text-[9px] tracking-[0.32em] font-mono text-[#8C6319] uppercase leading-tight">
                 Studio
               </span>
             </div>
@@ -69,13 +69,13 @@ export default function Navbar() {
                   href={link.href}
                   className={`text-xs uppercase tracking-[0.2em] transition-colors relative py-1.5 select-none ${
                     isActive
-                      ? "text-[#D4AF6A] font-medium"
-                      : "text-[#D9CBBF] hover:text-[#FBF6EE]"
+                      ? "text-[#8C6319] font-semibold"
+                      : "text-[#3C3024] hover:text-[#110E0B]"
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#F8E3B6] to-[#D4AF6A]" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#E5927F] to-[#B88E44]" />
                   )}
                 </Link>
               );
@@ -87,17 +87,17 @@ export default function Navbar() {
             {/* Outline Button: Join Roster */}
             <Link
               href="/join-roster"
-              className="h-[var(--btn-h)] px-[var(--btn-px)] rounded-full text-xs font-medium tracking-wider text-[#FBF6EE] border border-[rgba(212,175,106,0.35)] hover:border-[#D4AF6A] hover:bg-[#1E1710] transition-all duration-300 flex items-center justify-center whitespace-nowrap active:scale-[0.98]"
+              className="h-[var(--btn-h)] px-[var(--btn-px)] rounded-full text-xs font-medium tracking-wider text-[#110E0B] border border-[#B88E44]/45 hover:border-[#110E0B] hover:bg-[#EEDBBF] transition-all duration-300 flex items-center justify-center whitespace-nowrap active:scale-[0.98]"
             >
               <span>Join Roster</span>
             </Link>
 
-            {/* Filled Button: Start a Project */}
+            {/* Filled Button: Start a Project (Rose Gold & Obsidian Contrast) */}
             <Link
               href="/contact"
-              className="h-[var(--btn-h)] px-[var(--btn-px)] rounded-full text-xs font-semibold tracking-wider text-[#0C0A07] bg-gradient-to-r from-[#F8E3B6] via-[#D4AF6A] to-[#B88E44] shadow-glow hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap"
+              className="h-[var(--btn-h)] px-[var(--btn-px)] rounded-full text-xs font-semibold tracking-wider text-[#0C0A08] bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] shadow-glow hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#0C0A07]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#0C0A08]" />
               <span>Start a Project</span>
             </Link>
           </div>
@@ -105,7 +105,7 @@ export default function Navbar() {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#FBF6EE] hover:text-[#D4AF6A] transition-colors"
+            className="lg:hidden p-2 text-[#110E0B] hover:text-[#8C6319] transition-colors"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -115,7 +115,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#0C0A07]/98 backdrop-blur-2xl flex flex-col justify-between p-8 pt-28 lg:hidden animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-40 bg-[#F7EEDF]/98 backdrop-blur-2xl flex flex-col justify-between p-8 pt-28 lg:hidden animate-in fade-in duration-200">
           <div className="flex flex-col gap-6">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -125,33 +125,33 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-2xl font-display tracking-widest uppercase transition-colors flex items-center justify-between ${
-                    isActive ? "text-[#D4AF6A]" : "text-[#FBF6EE]"
+                    isActive ? "text-[#8C6319]" : "text-[#110E0B]"
                   }`}
                 >
                   <span>{link.label}</span>
-                  <ArrowUpRight className="w-5 h-5 text-[#9E8D7F]" />
+                  <ArrowUpRight className="w-5 h-5 text-[#73604E]" />
                 </Link>
               );
             })}
           </div>
 
-          <div className="flex flex-col gap-3 pt-6 border-t border-[rgba(212,175,106,0.2)]">
+          <div className="flex flex-col gap-3 pt-6 border-t border-[#B88E44]/25">
             <Link
               href="/join-roster"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center h-12 rounded-full text-xs font-medium tracking-wider text-[#FBF6EE] border border-[rgba(212,175,106,0.35)] flex items-center justify-center"
+              className="w-full text-center h-12 rounded-full text-xs font-medium tracking-wider text-[#110E0B] border border-[#B88E44]/45 flex items-center justify-center hover:bg-[#EEDBBF]"
             >
               Join Talent Roster
             </Link>
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center h-12 rounded-full text-xs font-semibold tracking-wider text-[#0C0A07] bg-gradient-to-r from-[#F8E3B6] via-[#D4AF6A] to-[#B88E44] shadow-glow flex items-center justify-center gap-2"
+              className="w-full text-center h-12 rounded-full text-xs font-semibold tracking-wider text-[#0C0A08] bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] shadow-glow flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-4 h-4 text-[#0C0A07]" />
+              <Sparkles className="w-4 h-4 text-[#0C0A08]" />
               <span>Start a Project</span>
             </Link>
-            <p className="text-center font-mono text-[11px] text-[#9E8D7F] mt-2">
+            <p className="text-center font-mono text-[11px] text-[#73604E] mt-2">
               echobridge.studio6@gmail.com · +91 8377086807
             </p>
           </div>

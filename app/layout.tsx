@@ -71,7 +71,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${inter.variable} ${greatVibes.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="bg-[#0C0A07] text-[#FBF6EE] antialiased selection:bg-[#D4AF6A] selection:text-[#0C0A07]">
+      <body className="bg-[#F7EEDF] text-[#110E0B] antialiased selection:bg-[#E5927F] selection:text-[#0C0A08]">
         <div className="golden-ambient-aura" aria-hidden="true" />
         <div className="film-grain" aria-hidden="true" />
         <CanvasParticles />
