@@ -76,7 +76,7 @@ export default function Footer() {
                 <LinkedinIcon className="w-4 h-4" />
               </a>
               <a
-                href="mailto:echobridge.studio6@gmail.com"
+                href="mailto:partner@echobridgestudio.in"
                 className="w-10 h-10 rounded-full border border-[#E5927F]/30 flex items-center justify-center text-[#CDBBB3] hover:text-[#E5927F] hover:border-[#E5927F] transition-all"
                 aria-label="Email EchoBridge Studio"
               >
@@ -141,9 +141,13 @@ export default function Footer() {
               <Phone className="w-3.5 h-3.5 text-[#E5927F]" />
               <span>+91 8377086807</span>
             </a>
-            <a href="mailto:echobridge.studio6@gmail.com" className="text-sm text-[#C4B29E] hover:text-white transition-colors flex items-center gap-2">
-              <Mail className="w-3.5 h-3.5 text-[#E5927F]" />
-              <span className="truncate">echobridge.studio6@gmail.com</span>
+            <a href="mailto:partner@echobridgestudio.in" className="text-sm text-[#C4B29E] hover:text-white transition-colors flex items-center gap-2">
+              <Mail className="w-3.5 h-3.5 text-[#E5927F] shrink-0" />
+              <span className="truncate">partner@echobridgestudio.in</span>
+            </a>
+            <a href="mailto:echobridgestudio6@gmail.com" className="text-sm text-[#C4B29E] hover:text-white transition-colors flex items-center gap-2">
+              <Mail className="w-3.5 h-3.5 text-[#E5927F] shrink-0" />
+              <span className="truncate">echobridgestudio6@gmail.com</span>
             </a>
             <p className="text-sm text-[#8C7B6B] flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#E5927F]" />

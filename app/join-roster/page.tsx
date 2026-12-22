@@ -19,7 +19,7 @@ export default function JoinRosterPage() {
 
       {/* Network Benefits */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16">
-        <div className="glass-card p-6 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 shadow-sm hover:border-[#E5927F] hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all">
+        <div className="glass-card card-interactive p-6 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 shadow-sm hover:border-[#E5927F]">
           <div className="w-10 h-10 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#E5927F] mb-4 shadow-md">
             <Mic className="w-5 h-5" />
           </div>
@@ -31,7 +31,7 @@ export default function JoinRosterPage() {
           </p>
         </div>
 
-        <div className="glass-card p-6 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 shadow-sm hover:border-[#E5927F] hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all">
+        <div className="glass-card card-interactive p-6 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 shadow-sm hover:border-[#E5927F]">
           <div className="w-10 h-10 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#E5927F] mb-4 shadow-md">
             <ShieldCheck className="w-5 h-5" />
           </div>
@@ -43,7 +43,7 @@ export default function JoinRosterPage() {
           </p>
         </div>
 
-        <div className="glass-card p-6 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 shadow-sm hover:border-[#E5927F] hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all">
+        <div className="glass-card card-interactive p-6 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 shadow-sm hover:border-[#E5927F]">
           <div className="w-10 h-10 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#E5927F] mb-4 shadow-md">
             <Award className="w-5 h-5" />
           </div>

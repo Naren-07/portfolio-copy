@@ -49,7 +49,7 @@ export default function ServicesPage() {
           {humanServices.map((service) => (
             <div
               key={service.slug}
-              className="glass-card rounded-2xl p-8 flex flex-col justify-between border border-[#B88E44]/25 hover:border-[#E5927F] bg-[#FFFDF9]/85 hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all duration-300"
+              className="glass-card card-interactive rounded-2xl p-8 flex flex-col justify-between border border-[#B88E44]/25 hover:border-[#E5927F] bg-[#FFFDF9]/85"
             >
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center mb-6 text-[#E5927F] shadow-md">
@@ -105,7 +105,7 @@ export default function ServicesPage() {
           {aiServices.map((service) => (
             <div
               key={service.slug}
-              className="glass-card rounded-2xl p-7 flex flex-col justify-between border border-[#B88E44]/25 hover:border-[#B88E44] bg-[#FFFDF9]/85 hover:shadow-[0_16px_36px_rgba(184,142,68,0.16)] transition-all duration-300"
+              className="glass-card card-interactive rounded-2xl p-7 flex flex-col justify-between border border-[#B88E44]/25 hover:border-[#B88E44] bg-[#FFFDF9]/85"
             >
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center mb-6 text-[#D4AF6A] shadow-md">
@@ -166,7 +166,7 @@ export default function ServicesPage() {
           {webServices.map((service) => (
             <div
               key={service.slug}
-              className="glass-card rounded-2xl p-8 flex flex-col justify-between border border-[#B88E44]/25 hover:border-[#E5927F] bg-[#FFFDF9]/85 hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all duration-300"
+              className="glass-card card-interactive rounded-2xl p-8 flex flex-col justify-between border border-[#B88E44]/25 hover:border-[#E5927F] bg-[#FFFDF9]/85"
             >
               <div>
                 <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center mb-6 text-[#E5927F] shadow-md">

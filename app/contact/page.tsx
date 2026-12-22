@@ -19,12 +19,12 @@ export default function ContactPage() {
       </div>
 
       {/* Direct Contact Fast-Track Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
         <a
           href="tel:+918377086807"
-          className="glass-card p-6 rounded-2xl border border-[#B88E44]/25 hover:border-[#E5927F] bg-[#FFFDF9]/85 hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all flex items-center gap-4 group"
+          className="glass-card card-interactive p-6 rounded-2xl border border-[#B88E44]/25 hover:border-[#E5927F] bg-[#FFFDF9]/85 flex items-center gap-4 group"
         >
-          <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#E5927F] group-hover:scale-105 transition-transform shrink-0 shadow-md">
+          <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#E5927F] group-hover:scale-110 transition-transform duration-300 shrink-0 shadow-md">
             <Phone className="w-5 h-5" />
           </div>
           <div>
@@ -37,30 +37,36 @@ export default function ContactPage() {
           </div>
         </a>
 
-        <a
-          href="mailto:echobridge.studio6@gmail.com"
-          className="glass-card p-6 rounded-2xl border border-[#B88E44]/25 hover:border-[#E5927F] bg-[#FFFDF9]/85 hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all flex items-center gap-4 group"
-        >
-          <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#E5927F] group-hover:scale-105 transition-transform shrink-0 shadow-md">
+        <div className="glass-card card-interactive p-6 rounded-2xl border border-[#B88E44]/25 hover:border-[#E5927F] bg-[#FFFDF9]/85 flex items-center gap-4 group">
+          <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#E5927F] group-hover:scale-110 transition-transform duration-300 shrink-0 shadow-md">
             <Mail className="w-5 h-5" />
           </div>
-          <div className="truncate">
-            <span className="font-mono text-[10px] uppercase text-[#73604E] tracking-wider block">
+          <div className="min-w-0">
+            <span className="font-mono text-[10px] uppercase text-[#73604E] tracking-wider block mb-0.5">
               Email Queries
             </span>
-            <span className="font-display text-base text-[#110E0B] font-semibold block truncate group-hover:text-[#8C6319] transition-colors">
-              echobridge.studio6@gmail.com
-            </span>
+            <a
+              href="mailto:partner@echobridgestudio.in"
+              className="font-display text-sm sm:text-base text-[#110E0B] font-semibold block truncate hover:text-[#8C6319] transition-colors"
+            >
+              partner@echobridgestudio.in
+            </a>
+            <a
+              href="mailto:echobridgestudio6@gmail.com"
+              className="font-display text-sm text-[#3C3024] font-medium block truncate hover:text-[#8C6319] transition-colors"
+            >
+              echobridgestudio6@gmail.com
+            </a>
           </div>
-        </a>
+        </div>
 
         <a
           href="https://wa.me/918377086807"
           target="_blank"
           rel="noopener noreferrer"
-          className="glass-card p-6 rounded-2xl border border-[#B88E44]/25 hover:border-[#25D366] bg-[#FFFDF9]/85 hover:shadow-[0_16px_36px_rgba(37,211,102,0.16)] transition-all flex items-center gap-4 group"
+          className="glass-card card-interactive p-6 rounded-2xl border border-[#B88E44]/25 hover:border-[#25D366] bg-[#FFFDF9]/85 flex items-center gap-4 group"
         >
-          <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#25D366] group-hover:scale-105 transition-transform shrink-0 shadow-md">
+          <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center text-[#25D366] group-hover:scale-110 transition-transform duration-300 shrink-0 shadow-md">
             <MessageCircle className="w-5 h-5" />
           </div>
           <div>

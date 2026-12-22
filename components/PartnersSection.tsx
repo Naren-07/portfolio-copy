@@ -116,7 +116,7 @@ export default function PartnersSection() {
               key={partner.id}
               onMouseEnter={() => setHoveredId(partner.id)}
               onMouseLeave={() => setHoveredId(null)}
-              className="group relative rounded-2xl p-7 bg-[#FDF9F2]/90 border border-[#B88E44]/30 hover:border-[#E5927F]/70 transition-all duration-300 hover:-translate-y-2 shadow-md hover:shadow-[0_15px_40px_rgba(184,142,68,0.18)] flex flex-col justify-between"
+              className="group relative rounded-2xl p-7 bg-[#FDF9F2]/90 border border-[#B88E44]/30 hover:border-[#E5927F]/70 shadow-md card-interactive flex flex-col justify-between"
             >
               <div>
                 {/* Logo Badge & Category */}

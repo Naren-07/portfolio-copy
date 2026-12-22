@@ -1,152 +1,190 @@
 "use client";
 
-import { useState } from "react";
-import { Sparkles, MapPin } from "lucide-react";
+import { useMemo, useState } from "react";
+import { geoNaturalEarth1, geoPath, geoGraticule10 } from "d3-geo";
+import { feature } from "topojson-client";
+import type { Topology, GeometryCollection } from "topojson-specification";
+import worldData from "world-atlas/countries-110m.json";
 
-interface RegionalHub {
+interface GlobalHub {
   id: string;
   name: string;
   native: string;
   dialect: string;
-  cx: number;
-  cy: number;
+  coords: [number, number]; // [longitude, latitude]
   artists: string;
   isHQ?: boolean;
 }
 
+const HUBS: GlobalHub[] = [
+  {
+    id: "india",
+    name: "India (Global HQ)",
+    native: "भारत · 9+ Dialects",
+    dialect: "Mumbai · Delhi · Chennai · Hyderabad · Kolkata · Bengaluru · Kochi · Chandigarh · Ahmedabad",
+    coords: [77.5, 21.0],
+    artists: "150+ Master Artists",
+    isHQ: true,
+  },
+  {
+    id: "north-america",
+    name: "North America",
+    native: "EN-US · ES-LATAM",
+    dialect: "Los Angeles & New York · Hollywood & OTT Localization",
+    coords: [-100.0, 39.5],
+    artists: "30+ Native Talent",
+  },
+  {
+    id: "latin-america",
+    name: "Latin America",
+    native: "Español · Português",
+    dialect: "Mexico City & São Paulo · Series & Micro-Drama Dubbing",
+    coords: [-55.0, -14.0],
+    artists: "25+ Native Talent",
+  },
+  {
+    id: "europe",
+    name: "Europe",
+    native: "FR · DE · ES · IT",
+    dialect: "London, Paris & Berlin · Broadcast & Theatrical Lip-Sync",
+    coords: [10.0, 50.5],
+    artists: "35+ Native Talent",
+  },
+  {
+    id: "middle-east",
+    name: "Middle East",
+    native: "العربية · Türkçe",
+    dialect: "Dubai & Istanbul · Gulf Arabic & Turkish Drama Sync",
+    coords: [51.0, 24.5],
+    artists: "20+ Native Talent",
+  },
+  {
+    id: "southeast-asia",
+    name: "Southeast Asia",
+    native: "Bahasa · ไทย · Tiếng Việt",
+    dialect: "Singapore, Jakarta & Bangkok · Regional OTT Hubs",
+    coords: [104.0, 3.5],
+    artists: "22+ Native Talent",
+  },
+  {
+    id: "east-asia",
+    name: "East Asia",
+    native: "日本語 · 한국어 · 中文",
+    dialect: "Tokyo & Seoul · Anime, K-Drama & C-Drama Adaptation",
+    coords: [137.0, 36.5],
+    artists: "24+ Native Talent",
+  },
+  {
+    id: "australia",
+    name: "Oceania",
+    native: "EN-AU · Pacific",
+    dialect: "Sydney & Melbourne · Commercial & Documentary Voice",
+    coords: [134.0, -25.0],
+    artists: "12+ Native Talent",
+  },
+];
+
 export default function GoldenIndiaMap() {
-  const [activeHub, setActiveHub] = useState<RegionalHub | null>(null);
+  const [activeHub, setActiveHub] = useState<GlobalHub | null>(null);
 
-  const hubs: RegionalHub[] = [
-    {
-      id: "mumbai",
-      name: "Mumbai",
-      native: "मराठी · हिन्दी",
-      dialect: "Bollywood & Marathi Core Hub",
-      cx: 215,
-      cy: 350,
-      artists: "35+ Master Artists",
-      isHQ: true,
-    },
-    {
-      id: "delhi",
-      name: "Delhi NCR",
-      native: "हिन्दी · हरियाणवी",
-      dialect: "Standard Broadcast Hindi",
-      cx: 275,
-      cy: 195,
-      artists: "28+ Artists",
-    },
-    {
-      id: "punjab",
-      name: "Chandigarh",
-      native: "ਪੰਜਾਬੀ",
-      dialect: "Punjabi Folk & Contemporary",
-      cx: 235,
-      cy: 150,
-      artists: "15+ Artists",
-    },
-    {
-      id: "chennai",
-      name: "Chennai",
-      native: "தமிழ்",
-      dialect: "Tamil Cinematic & Vernacular",
-      cx: 305,
-      cy: 475,
-      artists: "22+ Artists",
-    },
-    {
-      id: "hyderabad",
-      name: "Hyderabad",
-      native: "తెలుగు",
-      dialect: "Telugu OTT & Micro-Drama",
-      cx: 295,
-      cy: 385,
-      artists: "24+ Artists",
-    },
-    {
-      id: "bengaluru",
-      name: "Bengaluru",
-      native: "ಕನ್ನಡ",
-      dialect: "Kannada Studio Dubbing",
-      cx: 255,
-      cy: 455,
-      artists: "18+ Artists",
-    },
-    {
-      id: "kochi",
-      name: "Kochi",
-      native: "മലയാളം",
-      dialect: "Malayalam Naturalist Sync",
-      cx: 245,
-      cy: 515,
-      artists: "16+ Artists",
-    },
-    {
-      id: "kolkata",
-      name: "Kolkata",
-      native: "বাংলা",
-      dialect: "Bengali Narrative & Drama",
-      cx: 410,
-      cy: 295,
-      artists: "19+ Artists",
-    },
-    {
-      id: "ahmedabad",
-      name: "Ahmedabad",
-      native: "ગુજરાતી",
-      dialect: "Gujarati Commercial & Folk",
-      cx: 175,
-      cy: 285,
-      artists: "14+ Artists",
-    },
-  ];
+  const { countries, graticulePath, projectedHubs } = useMemo(() => {
+    const topology = worldData as unknown as Topology<{
+      countries: GeometryCollection<{ name?: string }>;
+    }>;
+    const geojson = feature(topology, topology.objects.countries);
 
-  const hq = hubs.find((h) => h.isHQ) || hubs[0];
-  const selectedHub = activeHub || hq;
+    // Filter out Antarctica for a balanced editorial framing
+    const filteredFeatures = geojson.features.filter(
+      (f) => f.id !== "010" && f.properties?.name !== "Antarctica"
+    );
+
+    const projection = geoNaturalEarth1().fitExtent(
+      [
+        [16, 16],
+        [944, 464],
+      ],
+      {
+        type: "FeatureCollection",
+        features: filteredFeatures,
+      }
+    );
+
+    const pathGenerator = geoPath(projection);
+    const graticule = pathGenerator(geoGraticule10()) || "";
+
+    const countryPaths = filteredFeatures.map((f, idx) => ({
+      id: String(f.id ?? idx),
+      name: f.properties?.name ?? "",
+      isIndia: f.id === "356" || f.properties?.name === "India",
+      d: pathGenerator(f) || "",
+    }));
+
+    const hubsWithXY = HUBS.map((hub) => {
+      const point = projection(hub.coords) || [0, 0];
+      return {
+        ...hub,
+        x: point[0],
+        y: point[1],
+      };
+    });
+
+    return {
+      countries: countryPaths,
+      graticulePath: graticule,
+      projectedHubs: hubsWithXY,
+    };
+  }, []);
+
+  const hq = projectedHubs.find((h) => h.isHQ) || projectedHubs[0];
+  const selectedHub = activeHub
+    ? projectedHubs.find((h) => h.id === activeHub.id) || hq
+    : hq;
 
   return (
-    <div className="w-full rounded-3xl bg-[#FDF9F2]/95 border border-[#B88E44]/40 shadow-[0_20px_60px_rgba(184,142,68,0.18)] p-6 sm:p-10 relative overflow-hidden select-none">
+    <div className="w-full rounded-3xl bg-[#FDF9F2]/95 border border-[#B88E44]/40 shadow-[0_20px_60px_rgba(184,142,68,0.18)] p-6 sm:p-10 relative overflow-hidden select-none card-interactive">
       {/* Background golden lighting glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-r from-[#D4AF6A]/20 via-[#E5927F]/15 to-transparent blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-gradient-to-r from-[#D4AF6A]/22 via-[#EED08E]/18 to-transparent blur-[110px] pointer-events-none" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
         {/* Left Interactive Details Panel */}
-        <div className="lg:col-span-5 flex flex-col justify-between h-full">
+        <div className="lg:col-span-4 flex flex-col justify-between h-full">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0C0A08] border border-[#E5927F]/40 mb-4 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#E5927F] animate-pulse" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#F5C7B8] font-semibold">
-                BHARAT VOICE NETWORK
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0C0A08] border border-[#D4AF6A]/50 mb-4 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#D4AF6A] animate-pulse" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#FAF0D8] font-semibold">
+                GLOBAL VOICE NETWORK · INDIA HQ
               </span>
             </div>
 
             <h3 className="font-display text-3xl sm:text-4xl text-[#110E0B] font-medium leading-tight mb-3">
-              India Linguistic Map
+              World Acoustic Map
             </h3>
             <p className="text-xs sm:text-sm text-[#3C3024] font-sans leading-relaxed mb-6 font-normal">
-              9 major Indian linguistic territories recorded with native dialect accents, colloquial humor transcreation, and broadcast lip-sync.
+              Anchored by our <strong className="text-[#110E0B] font-semibold">India Production Hub</strong>, EchoBridge connects 20+ regional and international dialects across 6 continents with native lip-sync fidelity.
             </p>
 
-            {/* Selected Territory Spotlight Card (Obsidian & Rose Gold Luxury Anchor) */}
-            <div className="p-5 rounded-2xl bg-[#0C0A08] border border-[#E5927F]/50 shadow-luxury mb-6 transition-all duration-300">
+            {/* Selected Territory Spotlight Card */}
+            <div
+              key={selectedHub.id}
+              className="p-5 rounded-2xl bg-[#0C0A08] border border-[#D4AF6A]/50 shadow-luxury mb-6 animate-card-popup"
+            >
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#E5927F] font-semibold">
-                  {selectedHub.isHQ ? "National Production HQ" : "Regional Recording Hub"}
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#D4AF6A] font-semibold">
+                  {selectedHub.isHQ ? "Global Production HQ · India" : "International Studio Corridor"}
                 </span>
-                <span className="text-xs font-mono text-[#FAF0D8] px-2.5 py-0.5 rounded-full bg-[#1A140E] border border-[#E5927F]/30">
+                <span className="text-xs font-mono text-[#FAF0D8] px-2.5 py-0.5 rounded-full bg-[#1A140E] border border-[#D4AF6A]/35">
                   {selectedHub.artists}
                 </span>
               </div>
-              <div className="flex items-baseline gap-3 mb-1">
+              <div className="flex flex-wrap items-baseline gap-2.5 mb-1">
                 <span className="font-display text-2xl text-white font-semibold">
                   {selectedHub.name}
                 </span>
-                <span className="font-serif text-lg text-[#F5C7B8]">
+                <span className="font-serif text-base text-[#F0D28C]">
                   ({selectedHub.native})
                 </span>
               </div>
-              <p className="text-xs text-[#CDBBB3] font-sans">
+              <p className="text-xs text-[#CDBBB3] font-sans leading-relaxed">
                 {selectedHub.dialect}
               </p>
             </div>
@@ -154,48 +192,52 @@ export default function GoldenIndiaMap() {
 
           {/* Quick Hub Buttons */}
           <div className="flex flex-wrap gap-2 pt-2">
-            {hubs.map((hub) => (
+            {HUBS.map((hub) => (
               <button
                 key={hub.id}
                 onClick={() => setActiveHub(hub)}
                 onMouseEnter={() => setActiveHub(hub)}
-                className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-200 border ${
+                className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-200 border hover:-translate-y-0.5 ${
                   selectedHub.id === hub.id
-                    ? "bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] text-[#0C0A08] font-bold border-[#E5927F] shadow-glow"
-                    : "bg-[#EEDBBF] text-[#110E0B] border-[#B88E44]/40 hover:border-[#110E0B] font-medium"
+                    ? "bg-gradient-to-r from-[#F0D28C] via-[#D4AF6A] to-[#B88E44] text-[#0C0A08] font-bold border-[#D4AF6A] shadow-goldglow scale-[1.03]"
+                    : "bg-[#EEDBBF] text-[#110E0B] border-[#B88E44]/40 hover:border-[#8C6319] font-medium"
                 }`}
               >
-                {hub.name}
+                {hub.isHQ ? "★ India" : hub.name}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Right SVG India Golden Map */}
-        <div className="lg:col-span-7 relative flex items-center justify-center min-h-[460px]">
+        {/* Right Real Geographic SVG World Map Highlighting India */}
+        <div className="lg:col-span-8 relative flex items-center justify-center">
           <svg
-            viewBox="0 0 540 580"
-            className="w-full max-w-[480px] h-auto drop-shadow-[0_15px_30px_rgba(212,175,106,0.25)]"
+            viewBox="0 0 960 480"
+            className="w-full h-auto drop-shadow-[0_14px_28px_rgba(184,142,68,0.2)]"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
-              {/* Golden metallic gradient */}
-              <linearGradient id="indiaGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#FBF0D9" stopOpacity="0.9" />
-                <stop offset="35%" stopColor="#D4AF6A" stopOpacity="0.8" />
-                <stop offset="70%" stopColor="#A9762F" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#6E4A1A" stopOpacity="0.7" />
+              <linearGradient id="worldGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#F2DFB8" stopOpacity="0.95" />
+                <stop offset="55%" stopColor="#D8B673" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#B88E44" stopOpacity="0.8" />
               </linearGradient>
 
-              <linearGradient id="indiaLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#F8E3B6" />
-                <stop offset="50%" stopColor="#D4AF6A" />
-                <stop offset="100%" stopColor="#A9762F" />
+              <linearGradient id="indiaHighlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#FFF5CC" />
+                <stop offset="45%" stopColor="#D4AF37" />
+                <stop offset="100%" stopColor="#8C6319" />
+              </linearGradient>
+
+              <linearGradient id="worldLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#D4AF37" />
+                <stop offset="50%" stopColor="#B88E44" />
+                <stop offset="100%" stopColor="#8C6319" />
               </linearGradient>
 
               <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -203,87 +245,88 @@ export default function GoldenIndiaMap() {
               </filter>
             </defs>
 
-            {/* Stylized Silhouette Contour of India in Warm Gold */}
+            {/* Real Geographic Graticule */}
             <path
-              d="M 235 55 
-                 C 250 45, 270 45, 280 60
-                 C 295 75, 310 90, 310 115
-                 C 310 130, 290 145, 285 160
-                 C 285 175, 330 185, 360 195
-                 C 390 205, 420 220, 430 240
-                 C 440 255, 460 260, 480 250
-                 C 500 240, 520 250, 515 270
-                 C 510 290, 490 300, 465 295
-                 C 450 290, 425 295, 410 320
-                 C 395 345, 370 345, 350 365
-                 C 335 380, 335 410, 330 435
-                 C 325 460, 315 500, 290 535
-                 C 275 555, 260 560, 250 550
-                 C 240 530, 230 490, 225 450
-                 C 220 420, 215 390, 190 370
-                 C 170 350, 160 330, 150 305
-                 C 140 280, 130 265, 145 250
-                 C 160 235, 195 240, 210 230
-                 C 220 215, 215 185, 215 160
-                 C 215 130, 205 105, 215 85
-                 Z"
-              fill="url(#indiaGoldGrad)"
-              stroke="url(#indiaLineGrad)"
-              strokeWidth="2"
-              className="transition-all duration-700"
-              style={{ filter: "drop-shadow(0 0 15px rgba(212,175,106,0.3))" }}
+              d={graticulePath}
+              stroke="rgba(184, 142, 68, 0.16)"
+              strokeWidth="0.75"
+              strokeDasharray="3 4"
+              fill="none"
             />
 
-            {/* Inner Topographical Matrix Hatching */}
-            <g stroke="rgba(248,227,182,0.18)" strokeWidth="1" strokeDasharray="3 4">
-              <line x1="215" y1="200" x2="360" y2="200" />
-              <line x1="180" y1="280" x2="430" y2="280" />
-              <line x1="190" y1="360" x2="350" y2="360" />
-              <line x1="220" y1="440" x2="330" y2="440" />
-              <line x1="275" y1="120" x2="275" y2="520" />
+            {/* Real World Country Polygons */}
+            <g>
+              {countries.map((country) =>
+                country.isIndia ? null : (
+                  <path
+                    key={country.id}
+                    d={country.d}
+                    fill="url(#worldGoldGrad)"
+                    stroke="rgba(140, 99, 25, 0.35)"
+                    strokeWidth="0.6"
+                    className="transition-opacity duration-200 hover:opacity-90"
+                  />
+                )
+              )}
+
+              {/* India Highlighted on Top */}
+              {countries
+                .filter((c) => c.isIndia)
+                .map((india) => (
+                  <path
+                    key={india.id}
+                    d={india.d}
+                    fill="url(#indiaHighlightGrad)"
+                    stroke="#110E0B"
+                    strokeWidth="1.2"
+                    filter="url(#goldGlow)"
+                    className="cursor-pointer transition-all duration-300"
+                    onClick={() => setActiveHub(HUBS[0])}
+                    onMouseEnter={() => setActiveHub(HUBS[0])}
+                  />
+                ))}
             </g>
 
-            {/* Connecting Radio / Acoustic Arcs from Mumbai HQ to other hubs */}
+            {/* Radiating Acoustic Arcs from India HQ to Global Hubs */}
             <g fill="none">
-              {hubs
+              {projectedHubs
                 .filter((h) => !h.isHQ)
                 .map((hub) => {
-                  const midX = (hq.cx + hub.cx) / 2;
-                  const midY = (hq.cy + hub.cy) / 2 - 25;
+                  const midX = (hq.x + hub.x) / 2;
+                  const midY = Math.min(hq.y, hub.y) - 48;
                   const isCurActive = selectedHub.id === hub.id;
 
                   return (
-                    <g key={`arc-${hub.id}`}>
-                      <path
-                        d={`M ${hq.cx} ${hq.cy} Q ${midX} ${midY} ${hub.cx} ${hub.cy}`}
-                        stroke={isCurActive ? "#FFF" : "url(#indiaLineGrad)"}
-                        strokeWidth={isCurActive ? 2.5 : 1.2}
-                        strokeDasharray={isCurActive ? "none" : "4 3"}
-                        opacity={isCurActive ? 1 : 0.65}
-                      />
-                    </g>
+                    <path
+                      key={`arc-${hub.id}`}
+                      d={`M ${hq.x} ${hq.y} Q ${midX} ${midY} ${hub.x} ${hub.y}`}
+                      stroke={isCurActive ? "#110E0B" : "url(#worldLineGrad)"}
+                      strokeWidth={isCurActive ? 2 : 1.2}
+                      strokeDasharray={isCurActive ? "none" : "4 4"}
+                      opacity={isCurActive ? 0.9 : 0.65}
+                    />
                   );
                 })}
             </g>
 
             {/* Hub Nodes */}
-            {hubs.map((hub) => {
+            {projectedHubs.map((hub) => {
               const isSelected = selectedHub.id === hub.id;
 
               return (
                 <g
                   key={`hub-${hub.id}`}
-                  transform={`translate(${hub.cx}, ${hub.cy})`}
+                  transform={`translate(${hub.x}, ${hub.y})`}
                   className="cursor-pointer group"
                   onClick={() => setActiveHub(hub)}
+                  onMouseEnter={() => setActiveHub(hub)}
                 >
-                  {/* Pulse rings */}
                   {hub.isHQ && (
                     <circle
-                      r="16"
+                      r="18"
                       fill="none"
-                      stroke="#D4AF6A"
-                      strokeWidth="1.5"
+                      stroke="#8C6319"
+                      strokeWidth="1.4"
                       opacity="0.6"
                       className="animate-ping"
                     />
@@ -291,37 +334,36 @@ export default function GoldenIndiaMap() {
 
                   {isSelected && (
                     <circle
-                      r="14"
+                      r="12"
                       fill="none"
-                      stroke="#FFF"
-                      strokeWidth="1.5"
-                      opacity="0.8"
+                      stroke="#110E0B"
+                      strokeWidth="1.6"
+                      opacity="0.85"
                     />
                   )}
 
                   <circle
-                    r={hub.isHQ ? 7 : isSelected ? 6 : 4.5}
-                    fill={hub.isHQ ? "#F8E3B6" : isSelected ? "#FFF" : "#D4AF6A"}
+                    r={hub.isHQ ? 6.5 : isSelected ? 5.5 : 4.2}
+                    fill={hub.isHQ ? "#FFFDF7" : isSelected ? "#110E0B" : "#8C6319"}
+                    stroke={hub.isHQ ? "#110E0B" : "#FFFDF7"}
+                    strokeWidth="1.4"
                     filter="url(#goldGlow)"
-                    className="transition-all duration-200 group-hover:scale-125"
+                    className="transition-transform duration-200 group-hover:scale-125"
                   />
-                  <circle
-                    r={hub.isHQ ? 3.5 : 2}
-                    fill={hub.isHQ ? "#0C0A07" : "#0C0A07"}
-                  />
+                  <circle r={hub.isHQ ? 2.5 : 1.5} fill={hub.isHQ ? "#110E0B" : "#FFFDF7"} />
 
-                  {/* Label text */}
+                  {/* Label */}
                   <text
-                    x={hub.cx > 260 ? 12 : -12}
-                    y={4}
-                    textAnchor={hub.cx > 260 ? "start" : "end"}
-                    fill={isSelected ? "#FFF" : "#FBF6EE"}
-                    fontSize={isSelected ? "11" : "9.5"}
+                    x={hub.isHQ ? 0 : hub.x > 640 ? 10 : -10}
+                    y={hub.isHQ ? 22 : 3.5}
+                    textAnchor={hub.isHQ ? "middle" : hub.x > 640 ? "start" : "end"}
+                    fill={isSelected || hub.isHQ ? "#110E0B" : "#3C3024"}
+                    fontSize={hub.isHQ ? "10.5" : isSelected ? "10" : "8.8"}
                     fontFamily="monospace"
-                    fontWeight={isSelected ? "700" : "500"}
-                    className="transition-colors pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
+                    fontWeight={hub.isHQ || isSelected ? "700" : "600"}
+                    className="pointer-events-none"
                   >
-                    {hub.name}
+                    {hub.isHQ ? "INDIA (HQ)" : hub.name}
                   </text>
                 </g>
               );

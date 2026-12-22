@@ -25,7 +25,7 @@ export default function StudioGalleryClient({ gallery }: StudioGalleryClientProp
           <div
             key={idx}
             onClick={() => setLightboxIndex(idx)}
-            className="group relative rounded-2xl overflow-hidden bg-[#FFFDF9]/85 border border-[#B88E44]/25 hover:border-[#E5927F] hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] cursor-pointer transition-all duration-300"
+            className="group relative rounded-2xl overflow-hidden bg-[#FFFDF9]/85 border border-[#B88E44]/25 hover:border-[#E5927F] cursor-pointer card-interactive"
           >
             <div className="relative aspect-video w-full bg-[#0C0A08]">
               <Image

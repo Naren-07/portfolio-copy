@@ -22,7 +22,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
         return (
           <div
             key={idx}
-            className={`rounded-xl border transition-all duration-300 overflow-hidden ${
+            className={`rounded-xl border card-interactive overflow-hidden ${
               isOpen
                 ? "bg-[#FDF9F2] border-[#E5927F]/60 shadow-[0_8px_30px_rgba(184,142,68,0.15)]"
                 : "bg-[#FAF0E0]/80 border-[#B88E44]/25 hover:border-[#B88E44]/50"

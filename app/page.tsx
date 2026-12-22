@@ -272,7 +272,7 @@ export default function HomePage() {
             {featuredWork.slice(0, 4).map((project) => (
               <div
                 key={project.id}
-                className="group relative rounded-2xl overflow-hidden bg-[#FDF9F2] border border-[#B88E44]/30 hover:border-[#E5927F]/70 transition-all duration-300 shadow-md hover:shadow-xl"
+                className="group relative rounded-2xl overflow-hidden bg-[#FDF9F2] border border-[#B88E44]/30 hover:border-[#E5927F]/70 shadow-md card-interactive"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-black">
                   <Image
@@ -342,7 +342,7 @@ export default function HomePage() {
             {languages.slice(0, 6).map((lang) => (
               <div
                 key={lang.name}
-                className="glass-card p-4 rounded-xl flex flex-col justify-between border border-[#B88E44]/30 hover:border-[#E5927F]/70 transition-all text-center"
+                className="glass-card card-interactive p-4 rounded-xl flex flex-col justify-between border border-[#B88E44]/30 hover:border-[#E5927F]/70 text-center"
               >
                 <span className="font-serif text-sm text-[#8C6319] block mb-1 font-semibold">
                   {lang.native}

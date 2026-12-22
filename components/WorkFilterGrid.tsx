@@ -53,7 +53,7 @@ export default function WorkFilterGrid({ projects }: WorkFilterGridProps) {
         {filtered.map((project) => (
           <div
             key={project.id}
-            className="group relative flex flex-col rounded-2xl overflow-hidden bg-[#FDF9F2] border border-[#B88E44]/30 hover:border-[#E5927F]/70 transition-all duration-300 shadow-md hover:shadow-xl"
+            className="group relative flex flex-col rounded-2xl overflow-hidden bg-[#FDF9F2] border border-[#B88E44]/30 hover:border-[#E5927F]/70 shadow-md card-interactive"
           >
             {/* Visual Card / Poster */}
             <div className={`relative w-full overflow-hidden bg-black ${

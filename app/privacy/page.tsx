@@ -29,7 +29,7 @@ export default function PrivacyPage() {
         <p>
           For any questions regarding your data, or to request deletion of your information from our talent registry, contact our Data Protection Officer at:
           <br />
-          <strong className="text-[#110E0B] font-semibold">echobridge.studio6@gmail.com · +91 8377086807</strong>
+          <strong className="text-[#110E0B] font-semibold">partner@echobridgestudio.in · echobridgestudio6@gmail.com · +91 8377086807</strong>
         </p>
       </div>
     </div>

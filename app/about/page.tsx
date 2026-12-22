@@ -191,7 +191,7 @@ export default function AboutPage() {
               desc: "End-to-end voice, localization, and AI content production.",
             },
           ].map((item, i) => (
-            <div key={i} className="glass-card p-6 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 shadow-sm">
+            <div key={i} className="glass-card card-interactive p-6 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 shadow-sm">
               <span className="font-mono text-[10px] uppercase text-[#8C6319] tracking-widest block mb-1">
                 {item.role}
               </span>
@@ -209,7 +209,7 @@ export default function AboutPage() {
       {/* 4. Values Strip */}
       <section className="px-5 sm:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="glass-card p-8 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 hover:border-[#E5927F] hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all">
+          <div className="glass-card card-interactive p-8 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 hover:border-[#E5927F]">
             <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center mb-6 text-[#E5927F] shadow-md">
               <Sparkles className="w-6 h-6" />
             </div>
@@ -221,7 +221,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="glass-card p-8 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 hover:border-[#E5927F] hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all">
+          <div className="glass-card card-interactive p-8 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 hover:border-[#E5927F]">
             <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center mb-6 text-[#E5927F] shadow-md">
               <Compass className="w-6 h-6" />
             </div>
@@ -233,7 +233,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="glass-card p-8 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 hover:border-[#E5927F] hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all">
+          <div className="glass-card card-interactive p-8 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 hover:border-[#E5927F]">
             <div className="w-12 h-12 rounded-xl bg-[#0C0A08] border border-[#B88E44]/40 flex items-center justify-center mb-6 text-[#E5927F] shadow-md">
               <Award className="w-6 h-6" />
             </div>

@@ -51,7 +51,7 @@ export default function StudioPage() {
           {studio.capabilities.map((cap, idx) => (
             <div
               key={idx}
-              className="glass-card p-7 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 hover:border-[#E5927F] hover:shadow-[0_16px_36px_rgba(229,146,127,0.16)] transition-all flex flex-col justify-between"
+              className="glass-card card-interactive p-7 rounded-2xl border border-[#B88E44]/25 bg-[#FFFDF9]/85 hover:border-[#E5927F] flex flex-col justify-between"
             >
               <div>
                 <span className="font-mono text-[10px] uppercase text-[#8C6319] tracking-widest block mb-3 font-semibold">

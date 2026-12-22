@@ -24,20 +24,20 @@ export default function LanguagesPage() {
         </p>
       </div>
 
-      {/* Featured: Golden Map of India Regional Hubs */}
+      {/* Featured: Golden World Map Highlighting India HQ */}
       <div className="mb-24">
         <div className="mb-6">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#8C6319] block mb-1">
-            ✦ National Dialect Corridors
+            ✦ Global Acoustic Coverage · India HQ
           </span>
           <h2 className="font-display text-3xl sm:text-4xl text-[#110E0B] font-medium">
-            India Recording Bays & Regional Centers
+            World Voice Network & India Production Hub
           </h2>
         </div>
         <GoldenIndiaMap />
       </div>
 
-      {/* Interactive Global Dialect Map Component */}
+      {/* Interactive Language Casting Grid */}
       <div className="mb-20">
         <div className="mb-6">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#8C6319] block mb-1">
@@ -79,7 +79,7 @@ export default function LanguagesPage() {
       </div>
 
       {/* CTA Band */}
-      <div className="glass-card rounded-3xl p-8 sm:p-12 text-center border border-[#B88E44]/30 bg-[#FFFDF9]/85 shadow-[0_16px_36px_rgba(184,142,68,0.12)] max-w-3xl mx-auto">
+      <div className="glass-card card-interactive rounded-3xl p-8 sm:p-12 text-center border border-[#B88E44]/30 bg-[#FFFDF9]/85 shadow-[0_16px_36px_rgba(184,142,68,0.12)] max-w-3xl mx-auto">
         <h3 className="font-display text-3xl sm:text-4xl text-[#110E0B] font-medium mb-3">
           Need a dialect not listed here?
         </h3>
