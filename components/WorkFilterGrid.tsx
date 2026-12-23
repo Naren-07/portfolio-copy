@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Project } from "@/lib/types";
+import { Project, VideoFormat } from "@/lib/types";
 import { Play, ArrowUpRight, Film, Smartphone, Headphones } from "lucide-react";
 import VideoModal from "@/components/VideoModal";
 
@@ -22,7 +22,12 @@ const CATEGORIES = [
 
 export default function WorkFilterGrid({ projects }: WorkFilterGridProps) {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [activeVideo, setActiveVideo] = useState<{ url: string; title: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{
+    url: string;
+    title: string;
+    posterUrl: string;
+    format: VideoFormat;
+  } | null>(null);
 
   const filtered = projects.filter((p) => {
     if (selectedCategory === "All") return true;
@@ -63,6 +68,7 @@ export default function WorkFilterGrid({ projects }: WorkFilterGridProps) {
                 src={project.thumbnailUrl}
                 alt={project.title}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
@@ -79,11 +85,19 @@ export default function WorkFilterGrid({ projects }: WorkFilterGridProps) {
 
               {/* Play Button Trigger */}
               <button
-                onClick={() => setActiveVideo({ url: project.videoUrl, title: project.title })}
-                className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40"
+                type="button"
+                onClick={() =>
+                  setActiveVideo({
+                    url: project.videoUrl,
+                    title: project.title,
+                    posterUrl: project.posterUrl || project.thumbnailUrl,
+                    format: project.format,
+                  })
+                }
+                className="absolute inset-0 flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 transition-opacity bg-black/25 sm:bg-black/40"
                 aria-label={`Play showreel for ${project.title}`}
               >
-                <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] text-[#0C0A08] flex items-center justify-center shadow-glow transform scale-90 group-hover:scale-100 transition-transform">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] text-[#0C0A08] flex items-center justify-center shadow-glow transform scale-95 sm:scale-90 sm:group-hover:scale-100 transition-transform">
                   <Play className="w-6 h-6 fill-current ml-0.5" />
                 </div>
               </button>
@@ -142,6 +156,8 @@ export default function WorkFilterGrid({ projects }: WorkFilterGridProps) {
           onClose={() => setActiveVideo(null)}
           videoUrl={activeVideo.url}
           title={activeVideo.title}
+          posterUrl={activeVideo.posterUrl}
+          format={activeVideo.format}
         />
       )}
     </>

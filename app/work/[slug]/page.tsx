@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { getProjectBySlug, getProjects } from "@/lib/data";
-import { ArrowLeft, ArrowUpRight, Play, CheckCircle2, Globe, Film, Award, Clock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import CaseStudyVideoPlayer from "@/components/CaseStudyVideoPlayer";
 
 import { getVideoObjectJsonLd } from "@/lib/seo";
 
@@ -60,27 +60,12 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </h1>
 
       {/* Hero Visual Poster / Player (20% Obsidian Contrast Video Frame) */}
-      <div className="relative w-full aspect-video rounded-3xl overflow-hidden bg-[#0C0A08] border border-[#B88E44]/40 shadow-2xl mb-14 group">
-        <Image
-          src={project.posterUrl || project.thumbnailUrl}
-          alt={project.title}
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-        <a
-          href={project.videoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute inset-0 flex items-center justify-center group-hover:scale-105 transition-transform"
-          aria-label="Watch video reel"
-        >
-          <div className="w-20 h-20 rounded-full bg-gradient-to-r from-[#F5C7B8] via-[#E5927F] to-[#C97360] text-[#0C0A08] flex items-center justify-center shadow-[0_10px_30px_rgba(229,146,127,0.45)]">
-            <Play className="w-8 h-8 fill-current ml-1" />
-          </div>
-        </a>
-      </div>
+      <CaseStudyVideoPlayer
+        videoUrl={project.videoUrl}
+        posterUrl={project.posterUrl || project.thumbnailUrl}
+        title={project.title}
+        format={project.format}
+      />
 
       {/* Quick Specs Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 rounded-2xl bg-[#FFFDF9]/85 border border-[#B88E44]/25 shadow-sm mb-16">

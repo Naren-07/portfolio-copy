@@ -1,4 +1,5 @@
 import { FaqItem, Project } from "./types";
+import { isDirectVideoUrl } from "./video";
 
 export function getOrganizationJsonLd() {
   return {
@@ -48,13 +49,25 @@ export function getFaqJsonLd(faqs: FaqItem[]) {
 }
 
 export function getVideoObjectJsonLd(project: Project) {
+  const siteUrl = "https://echobridge.studio";
+  const absoluteVideoUrl = project.videoUrl.startsWith("http")
+    ? project.videoUrl
+    : `${siteUrl}${project.videoUrl}`;
+  const isDirect = isDirectVideoUrl(project.videoUrl);
+
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     "name": project.title,
     "description": project.description,
-    "thumbnailUrl": [`https://echobridge.studio${project.thumbnailUrl}`],
-    "embedUrl": project.videoUrl,
+    "thumbnailUrl": [
+      project.thumbnailUrl.startsWith("http")
+        ? project.thumbnailUrl
+        : `${siteUrl}${project.thumbnailUrl}`,
+    ],
+    ...(isDirect
+      ? { "contentUrl": absoluteVideoUrl }
+      : { "embedUrl": absoluteVideoUrl }),
     "uploadDate": "2026-01-01T00:00:00+05:30",
   };
 }
